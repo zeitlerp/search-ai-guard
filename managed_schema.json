@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "preventLayer":  { "type": "boolean", "title": "Layer 1 Prevent", "description": "Catch AI Mode clicks and in-page URL changes. Default: true." },
+    "rewriteLayer":  { "type": "boolean", "title": "Layer 2 Rewrite", "description": "Network redirects: udm=50 and /ai to udm=14; add udm=14 to plain searches. Default: true." },
+    "backstopLayer": { "type": "boolean", "title": "Layer 3 Backstop", "description": "Block /async/folwr and /async/folif (AI Mode answer streams). Default: false until tested." },
+    "cleanupLayer":  { "type": "boolean", "title": "Layer 4 Cleanup", "description": "Hide leftover AI Mode (and Shopping) links. Default: true." },
+    "blockShopping": { "type": "boolean", "title": "Block Shopping", "description": "Redirect Google Shopping (udm=28, tbm=shop, shopping.google.com) to web results. Default: true." },
+    "allowlist": {
+      "type": "array",
+      "title": "Allowlist (future use)",
+      "description": "Placeholder for a future DPA vendor allowlist. Ignored in v1.",
+      "items": { "type": "string" }
+    }
+  }
+}

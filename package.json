@@ -1,0 +1,13 @@
+{
+  "name": "search-ai-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension: keeps Google Search web-only for student Chromebooks.",
+  "scripts": {
+    "test": "node test/rules.test.js",
+    "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "crx3": "^2.0.0"
+  }
+}

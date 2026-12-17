@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": { "transform": { "queryTransform": {
+        "removeParams": ["tbm"],
+        "addOrReplaceParams": [ { "key": "udm", "value": "14" } ]
+      } } }
+    },
+    "condition": {
+      "regexFilter": "^https://(www\\.)?google\\.com/search\\?(.*&)?(udm=28|tbm=shop)(&|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 3,
+    "action": { "type": "redirect", "redirect": { "url": "https://www.google.com/webhp?udm=14" } },
+    "condition": {
+      "requestDomains": ["shopping.google.com"],
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 3,
+    "action": { "type": "redirect", "redirect": { "url": "https://www.google.com/webhp?udm=14" } },
+    "condition": {
+      "regexFilter": "^https://(www\\.)?google\\.com/shopping([/?].*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

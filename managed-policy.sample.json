@@ -1,0 +1,8 @@
+{
+  "preventLayer":  { "Value": true },
+  "rewriteLayer":  { "Value": true },
+  "backstopLayer": { "Value": false },
+  "cleanupLayer":  { "Value": true },
+  "blockShopping": { "Value": true },
+  "allowlist":     { "Value": [] }
+}

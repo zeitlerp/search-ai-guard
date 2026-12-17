@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||google.com/async/folwr",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||google.com/async/folif",
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Search AI Guard",
+  "version": "1.0.0",
+  "description": "Keeps Google Search on web-only results: blocks AI Mode, AI Overviews, and (optionally) Shopping. Managed by IT.",
+  "minimum_chrome_version": "111",
+  "update_url": "https://zeitlerp.github.io/search-ai-guard/update.xml",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://google.com/*",
+    "https://www.google.com/*",
+    "https://shopping.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "rewrite",
+        "enabled": true,
+        "path": "rules/rewrite.json"
+      },
+      {
+        "id": "shopping",
+        "enabled": true,
+        "path": "rules/shopping.json"
+      },
+      {
+        "id": "backstop",
+        "enabled": false,
+        "path": "rules/backstop.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://google.com/*",
+        "https://www.google.com/*"
+      ],
+      "js": [
+        "shared/fix-url.js",
+        "content/main-world.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://google.com/*",
+        "https://www.google.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
